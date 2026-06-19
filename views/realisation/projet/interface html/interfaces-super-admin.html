@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HotelCam Super Admin</title>
+
+    <!-- Bootstrap LOCAL -->
+    <link rel="stylesheet" href="bootstrap-5.3.8/css/bootstrap.min.css">
+
+    <!-- Bootstrap Icons LOCAL -->
+    <link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        :root{
+            --primary:#ff9800;
+            --dark:#000;
+            --dark-light:#121212;
+            --card:#1a1a1a;
+            --text:#ffffff;
+            --gray:#9b9b9b;
+            --success:#22c55e;
+            --danger:#ef4444;
+        }
+
+        body{
+            background:#0d0d0d;
+            color:white;
+            overflow-x:hidden;
+        }
+
+        /* =========================
+           TOPBAR
+        ========================== */
+
+        .topbar{
+            position:fixed;
+            top:0;
+            left:0;
+            right:0;
+            height:80px;
+            background:#000;
+            border-bottom:1px solid rgba(255,255,255,0.05);
+            z-index:1000;
+            padding:0 30px;
+        }
+
+        .logo-box{
+            width:50px;
+            height:50px;
+            background:var(--primary);
+            border-radius:12px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-weight:bold;
+            color:black;
+            font-size:22px;
+        }
+
+        .logo-text{
+            font-size:32px;
+            font-weight:300;
+            color:white;
+        }
+
+        .logo-text span{
+            color:var(--primary);
+            font-style:italic;
+            font-weight:600;
+        }
+
+        .top-icons{
+            display:flex;
+            align-items:center;
+            gap:20px;
+        }
+
+        .top-icons i{
+            font-size:24px;
+            color:white;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .top-icons i:hover{
+            color:var(--primary);
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================== */
+
+        .sidebar{
+            position:fixed;
+            top:80px;
+            left:0;
+            width:280px;
+            bottom:0;
+            background:#050505;
+            border-right:1px solid rgba(255,255,255,0.05);
+            overflow-y:auto;
+        }
+
+        .admin-profile{
+            text-align:center;
+            padding:30px 20px;
+            border-bottom:1px solid rgba(255,255,255,0.05);
+        }
+
+        .admin-img{
+            width:100px;
+            height:100px;
+            border-radius:50%;
+            border:4px solid var(--primary);
+            object-fit:cover;
+        }
+
+        .admin-name{
+            margin-top:15px;
+            font-size:24px;
+            font-weight:600;
+        }
+
+        .admin-role{
+            color:var(--primary);
+            font-size:14px;
+        }
+
+        .menu{
+            padding:20px 0;
+        }
+
+        .menu-item{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding:18px 25px;
+            text-decoration:none;
+            color:white;
+            transition:0.3s;
+            border-left:4px solid transparent;
+        }
+
+        .menu-item:hover{
+            background:#111;
+            border-left:4px solid var(--primary);
+            color:var(--primary);
+        }
+
+        .menu-left{
+            display:flex;
+            align-items:center;
+            gap:15px;
+            font-size:18px;
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================== */
+
+        .main-content{
+            margin-left:280px;
+            margin-top:80px;
+            padding:30px;
+        }
+
+        .page-title{
+            font-size:38px;
+            font-weight:600;
+            margin-bottom:10px;
+        }
+
+        .page-subtitle{
+            color:#aaa;
+            margin-bottom:40px;
+        }
+
+        /* =========================
+           STATS CARDS
+        ========================== */
+
+        .stats-card{
+            background:#181818;
+            border-radius:25px;
+            overflow:hidden;
+            transition:0.4s;
+            border:1px solid rgba(255,255,255,0.04);
+        }
+
+        .stats-card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 15px 30px rgba(255,152,0,0.2);
+        }
+
+        .stats-top{
+            height:140px;
+            background:#101010;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .stats-top i{
+            font-size:60px;
+            color:var(--primary);
+        }
+
+        .stats-bottom{
+            padding:25px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .stats-title{
+            font-size:22px;
+            font-weight:500;
+        }
+
+        .stats-number{
+            background:var(--primary);
+            color:black;
+            padding:8px 16px;
+            border-radius:50px;
+            font-weight:700;
+        }
+
+        /* =========================
+           TABLE
+        ========================== */
+
+        .table-section{
+            margin-top:50px;
+        }
+
+        .section-title{
+            font-size:30px;
+            margin-bottom:25px;
+            font-weight:600;
+        }
+
+        .custom-table{
+            background:#181818;
+            border-radius:25px;
+            overflow:hidden;
+        }
+
+        .table{
+            margin:0;
+            color:white;
+        }
+
+        .table thead{
+            background:#101010;
+        }
+
+        .table th{
+            padding:20px;
+            border:none;
+            color:var(--primary);
+        }
+
+        .table td{
+            padding:20px;
+            border-color:rgba(255,255,255,0.05);
+            vertical-align:middle;
+        }
+
+        .status-active{
+            background:rgba(34,197,94,0.15);
+            color:var(--success);
+            padding:8px 14px;
+            border-radius:50px;
+            font-size:14px;
+            font-weight:600;
+        }
+
+        .status-expired{
+            background:rgba(239,68,68,0.15);
+            color:var(--danger);
+            padding:8px 14px;
+            border-radius:50px;
+            font-size:14px;
+            font-weight:600;
+        }
+
+        .btn-orange{
+            background:var(--primary);
+            border:none;
+            color:black;
+            padding:10px 18px;
+            border-radius:12px;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .btn-orange:hover{
+            background:white;
+        }
+
+        /* =========================
+           SUBSCRIPTION CARDS
+        ========================== */
+
+        .subscription-card{
+            background:#181818;
+            border-radius:25px;
+            padding:35px;
+            text-align:center;
+            transition:0.4s;
+            height:100%;
+            border:1px solid rgba(255,255,255,0.05);
+        }
+
+        .subscription-card:hover{
+            transform:translateY(-10px);
+            box-shadow:0 15px 30px rgba(255,152,0,0.2);
+        }
+
+        .plan-name{
+            font-size:30px;
+            font-weight:600;
+            margin-bottom:15px;
+        }
+
+        .plan-price{
+            color:var(--primary);
+            font-size:45px;
+            font-weight:700;
+            margin-bottom:20px;
+        }
+
+        .plan-features{
+            list-style:none;
+            padding:0;
+            margin:25px 0;
+        }
+
+        .plan-features li{
+            margin:12px 0;
+            color:#ddd;
+        }
+
+        .plan-btn{
+            width:100%;
+            border:none;
+            background:var(--primary);
+            color:black;
+            padding:14px;
+            border-radius:15px;
+            font-weight:700;
+            transition:0.3s;
+        }
+
+        .plan-btn:hover{
+            background:white;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media(max-width:992px){
+
+            .sidebar{
+                width:100px;
+            }
+
+            .main-content{
+                margin-left:100px;
+            }
+
+            .menu-text,
+            .admin-name,
+            .admin-role{
+                display:none;
+            }
+
+        }
+
+        @media(max-width:768px){
+
+            .sidebar{
+                display:none;
+            }
+
+            .main-content{
+                margin-left:0;
+            }
+
+            .page-title{
+                font-size:28px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         TOPBAR
+    ========================== -->
+
+    <div class="topbar d-flex justify-content-between align-items-center">
+
+        <div class="d-flex align-items-center gap-3">
+
+            <div class="logo-box">
+                HC
+            </div>
+
+            <div class="logo-text">
+                Hôtel<span>Cam</span>
+            </div>
+
+        </div>
+
+        <div class="top-icons">
+
+            <i class="bi bi-search"></i>
+            <i class="bi bi-bell-fill"></i>
+            <i class="bi bi-person-circle"></i>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <div class="sidebar">
+
+        <div class="admin-profile">
+
+            <img
+            src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+            class="admin-img">
+
+            <div class="admin-name">
+                Super Admin
+            </div>
+
+            <div class="admin-role">
+                Gestion globale plateforme
+            </div>
+
+        </div>
+
+        <div class="menu">
+
+            <a href="#" class="menu-item">
+
+                <div class="menu-left">
+                    <i class="bi bi-grid-fill"></i>
+                    <span class="menu-text">Dashboard</span>
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+            <a href="#" class="menu-item">
+
+                <div class="menu-left">
+                    <i class="bi bi-building-fill"></i>
+                    <span class="menu-text">Hôtels partenaires</span>
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+            <a href="#" class="menu-item">
+
+                <div class="menu-left">
+                    <i class="bi bi-credit-card-fill"></i>
+                    <span class="menu-text">Abonnements</span>
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+            <a href="#" class="menu-item">
+
+                <div class="menu-left">
+                    <i class="bi bi-stars"></i>
+                    <span class="menu-text">Options Premium</span>
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+            <a href="#" class="menu-item">
+
+                <div class="menu-left">
+                    <i class="bi bi-cash-stack"></i>
+                    <span class="menu-text">Paiements</span>
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+            <a href="#" class="menu-item">
+
+                <div class="menu-left">
+                    <i class="bi bi-people-fill"></i>
+                    <span class="menu-text">Clients</span>
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+            <a href="#" class="menu-item">
+
+                <div class="menu-left">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <span class="menu-text">Statistiques</span>
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+            <a href="#" class="menu-item">
+
+                <div class="menu-left">
+                    <i class="bi bi-gear-fill"></i>
+                    <span class="menu-text">Paramètres</span>
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <div class="main-content">
+
+        <h1 class="page-title">
+            Super Administration HôtelCam
+        </h1>
+
+        <p class="page-subtitle">
+            Gestion des hôtels partenaires, abonnements et options premium.
+        </p>
+
+        <!-- =========================
+             STATS
+        ========================== -->
+
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="stats-card">
+
+                    <div class="stats-top">
+                        <i class="bi bi-building-fill"></i>
+                    </div>
+
+                    <div class="stats-bottom">
+
+                        <div class="stats-title">
+                            Hôtels
+                        </div>
+
+                        <div class="stats-number">
+                            48
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="stats-card">
+
+                    <div class="stats-top">
+                        <i class="bi bi-credit-card-fill"></i>
+                    </div>
+
+                    <div class="stats-bottom">
+
+                        <div class="stats-title">
+                            Abonnements
+                        </div>
+
+                        <div class="stats-number">
+                            35
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="stats-card">
+
+                    <div class="stats-top">
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+
+                    <div class="stats-bottom">
+
+                        <div class="stats-title">
+                            Revenus
+                        </div>
+
+                        <div class="stats-number">
+                            28M
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="stats-card">
+
+                    <div class="stats-top">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <div class="stats-bottom">
+
+                        <div class="stats-title">
+                            Clients
+                        </div>
+
+                        <div class="stats-number">
+                            3K
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- =========================
+             HOTELS TABLE
+        ========================== -->
+
+        <div class="table-section">
+
+            <h2 class="section-title">
+                Hôtels partenaires
+            </h2>
+
+            <div class="custom-table table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead>
+
+                        <tr>
+                            <th>Hôtel</th>
+                            <th>Ville</th>
+                            <th>Abonnement</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>Akwa Palace</td>
+                            <td>Douala</td>
+                            <td>Premium</td>
+
+                            <td>
+                                <span class="status-active">
+                                    Actif
+                                </span>
+                            </td>
+
+                            <td>
+                                <button class="btn-orange">
+                                    Voir
+                                </button>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Hilton Yaoundé</td>
+                            <td>Yaoundé</td>
+                            <td>Business</td>
+
+                            <td>
+                                <span class="status-active">
+                                    Actif
+                                </span>
+                            </td>
+
+                            <td>
+                                <button class="btn-orange">
+                                    Voir
+                                </button>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Résidence Muna</td>
+                            <td>Bafoussam</td>
+                            <td>Starter</td>
+
+                            <td>
+                                <span class="status-expired">
+                                    Expiré
+                                </span>
+                            </td>
+
+                            <td>
+                                <button class="btn-orange">
+                                    Voir
+                                </button>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- =========================
+             SUBSCRIPTIONS
+        ========================== -->
+
+        <div class="table-section">
+
+            <h2 class="section-title">
+                Plans d'abonnement
+            </h2>
+
+            <div class="row g-4">
+
+                <!-- STARTER -->
+
+                <div class="col-lg-4">
+
+                    <div class="subscription-card">
+
+                        <div class="plan-name">
+                            Starter
+                        </div>
+
+                        <div class="plan-price">
+                            50 000 FCFA
+                        </div>
+
+                        <ul class="plan-features">
+
+                            <li>5 chambres max</li>
+                            <li>Gestion réservation</li>
+                            <li>Support standard</li>
+
+                        </ul>
+
+                        <button class="plan-btn">
+                            Modifier
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- BUSINESS -->
+
+                <div class="col-lg-4">
+
+                    <div class="subscription-card">
+
+                        <div class="plan-name">
+                            Business
+                        </div>
+
+                        <div class="plan-price">
+                            120 000 FCFA
+                        </div>
+
+                        <ul class="plan-features">
+
+                            <li>50 chambres max</li>
+                            <li>Statistiques avancées</li>
+                            <li>Paiement en ligne</li>
+
+                        </ul>
+
+                        <button class="plan-btn">
+                            Modifier
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- PREMIUM -->
+
+                <div class="col-lg-4">
+
+                    <div class="subscription-card">
+
+                        <div class="plan-name">
+                            Premium
+                        </div>
+
+                        <div class="plan-price">
+                            250 000 FCFA
+                        </div>
+
+                        <ul class="plan-features">
+
+                            <li>Illimité</li>
+                            <li>Support VIP</li>
+                            <li>Mise en avant plateforme</li>
+
+                        </ul>
+
+                        <button class="plan-btn">
+                            Modifier
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="bootstrap-5.3.8/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

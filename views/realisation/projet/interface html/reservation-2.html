@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HotelCam - Réservation</title>
+
+    <!-- Bootstrap LOCAL -->
+    <link rel="stylesheet" href="../../framework/bootstrap-5.3.8/css/bootstrap.min.css">
+
+    <!-- Bootstrap Icons LOCAL -->
+    <link rel="stylesheet" href="../../framework/bootstrap-icons-1.13.1/bootstrap-icons-1.13.1/bootstrap-icons.css">
+
+    <style>
+
+        :root{
+            --primary:#ff9800;
+        }
+
+        body{
+            background:#0d0d0d;
+        }
+
+        /* HERO BACKGROUND */
+        .hero-bg{
+            background:
+            linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+            url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop');
+
+            background-size:cover;
+            background-position:center;
+        }
+
+        /* INPUT FOCUS */
+        .form-control:focus,
+        .form-select:focus{
+            border-color:var(--primary);
+            box-shadow:0 0 0 .2rem rgba(255,152,0,.25);
+        }
+
+        /* BUTTON */
+        .btn-orange{
+            background:var(--primary);
+            color:black;
+            font-weight:700;
+            transition:0.3s;
+        }
+
+        .btn-orange:hover{
+            background:white;
+            transform:translateY(-2px);
+        }
+
+        /* ROOM CARD */
+        .room-card{
+            transition:0.4s;
+        }
+
+        .room-card:hover{
+            transform:translateY(-8px);
+        }
+
+        /* IMAGE */
+        .room-img{
+            height:250px;
+            object-fit:cover;
+        }
+
+        /* ANIMATION */
+        .fade-in{
+            animation:fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(15px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+    </style>
+
+</head>
+
+<body class="text-white">
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black border-bottom border-secondary-subtle sticky-top py-3">
+
+        <div class="container">
+
+            <!-- LOGO -->
+            <a class="navbar-brand d-flex align-items-center gap-3" href="#">
+
+                <div class="bg-warning text-dark fw-bold rounded-3 d-flex justify-content-center align-items-center"
+                     style="width:50px;height:50px;">
+                    HC
+                </div>
+
+                <span class="fs-3 fw-light">
+                    Hôtel<span class="text-warning fw-bold fst-italic">Cam</span>
+                </span>
+
+            </a>
+
+            <!-- TOGGLER -->
+            <button class="navbar-toggler border-0 shadow-none"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarContent">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <!-- MENU -->
+            <div class="collapse navbar-collapse mt-3 mt-lg-0" id="navbarContent">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">
+                            Accueil
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            Hôtels
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            Réservations
+                        </a>
+                    </li>
+
+                    <li class="nav-item d-flex gap-3 mt-3 mt-lg-0">
+
+                        <i class="bi bi-search fs-5 text-white"></i>
+                        <i class="bi bi-heart-fill fs-5 text-white"></i>
+                        <i class="bi bi-person-circle fs-5 text-white"></i>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+
+    <section class="container-fluid hero-bg py-5">
+
+        <div class="container py-5 fade-in">
+
+            <div class="row">
+
+                <div class="col-xl-7 col-lg-8">
+
+                    <h1 class="display-3 fw-light">
+
+                        Réservez votre
+                        <span class="text-warning fw-bold fst-italic">
+                            séjour de luxe
+                        </span>
+
+                    </h1>
+
+                    <p class="text-light fs-5 mt-4">
+
+                        Découvrez les meilleurs hôtels et motels premium
+                        partout au Cameroun avec une réservation rapide
+                        et sécurisée.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         SEARCH FORM
+    ========================== -->
+
+    <section class="container position-relative">
+
+        <div class="bg-dark rounded-5 shadow-lg p-4 p-lg-5 border border-secondary-subtle fade-in"
+             style="margin-top:-80px; z-index:10; position:relative;">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+                <h2 class="fw-bold mb-0">
+                    Formulaire de Réservation
+                </h2>
+
+                <span class="badge bg-warning text-dark p-2 fs-6">
+                    Réservation Rapide
+                </span>
+
+            </div>
+
+            <form>
+
+                <div class="row g-3">
+
+                    <!-- DESTINATION -->
+                    <div class="col-xl-4 col-md-6">
+
+                        <label class="form-label text-secondary">
+                            Destination
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text bg-black border-0 text-warning">
+                                <i class="bi bi-geo-alt-fill"></i>
+                            </span>
+
+                            <input type="text"
+                                   class="form-control bg-black border-0 text-white p-3"
+                                   placeholder="Ville ou Hôtel">
+
+                        </div>
+
+                    </div>
+
+                    <!-- ARRIVAL -->
+                    <div class="col-xl-2 col-md-6">
+
+                        <label class="form-label text-secondary">
+                            Arrivée
+                        </label>
+
+                        <input type="date"
+                               class="form-control bg-black border-0 text-white p-3">
+
+                    </div>
+
+                    <!-- DEPARTURE -->
+                    <div class="col-xl-2 col-md-6">
+
+                        <label class="form-label text-secondary">
+                            Départ
+                        </label>
+
+                        <input type="date"
+                               class="form-control bg-black border-0 text-white p-3">
+
+                    </div>
+
+                    <!-- TRAVELERS -->
+                    <div class="col-xl-2 col-md-6">
+
+                        <label class="form-label text-secondary">
+                            Voyageurs
+                        </label>
+
+                        <select class="form-select bg-black border-0 text-white p-3">
+
+                            <option>1 Voyageur</option>
+                            <option>2 Voyageurs</option>
+                            <option>3 Voyageurs</option>
+                            <option>4+ Voyageurs</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- BUTTON -->
+                    <div class="col-xl-2 col-md-12 d-flex align-items-end">
+
+                        <button class="btn btn-orange w-100 p-3 rounded-4">
+
+                            Rechercher
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         ROOMS SECTION
+    ========================== -->
+
+    <section class="container py-5">
+
+        <!-- TITLE -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+            <h2 class="fw-bold">
+                Chambres Disponibles
+            </h2>
+
+            <button class="btn btn-outline-warning rounded-pill">
+                Voir Plus
+            </button>
+
+        </div>
+
+        <!-- ROOMS -->
+        <div class="row g-4">
+
+            <!-- ROOM 1 -->
+            <div class="col-xl-4 col-md-6">
+
+                <div class="card bg-dark border-0 rounded-5 overflow-hidden h-100 room-card shadow">
+
+                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1974&auto=format&fit=crop"
+                         class="card-img-top room-img">
+
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h4 class="fw-bold text-white">Suite Premium</h4>
+                                <p class="text-secondary mb-0">Hilton Yaoundé</p>
+                            </div>
+                            <span class="badge bg-warning text-dark">VIP</span>
+                        </div>
+                        <h3 class="text-warning fw-bold">120 000 FCFA<small class="fs-6 text-secondary">    / nuit</small></h3>
+                        <!-- FEATURES -->
+                        <div class="d-flex flex-wrap gap-2 mt-4">
+                            <span class="badge bg-black border border-secondary p-2">WiFi</span>
+                            <span class="badge bg-black border border-secondary p-2">Piscine</span>
+                            <span class="badge bg-black border border-secondary p-2">Climatisation</span>
+                        </div>
+                        <button class="btn btn-orange w-100 mt-4 p-3 rounded-4">Réserver</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ROOM 2 -->
+            <div class="col-xl-4 col-md-6">
+
+                <div class="card bg-dark border-0 rounded-5 overflow-hidden h-100 room-card shadow">
+
+                    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=2070&auto=format&fit=crop"
+                         class="card-img-top room-img">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold text-white">
+                            Chambre Deluxe
+                        </h4>
+
+                        <p class="text-secondary">
+                            Akwa Palace Douala
+                        </p>
+
+                        <h3 class="text-warning fw-bold">
+                            85 000 FCFA
+                            <small class="fs-6 text-secondary">
+                                / nuit
+                            </small>
+                        </h3>
+
+                        <div class="d-flex flex-wrap gap-2 mt-4">
+
+                            <span class="badge bg-black border border-secondary p-2">
+                                Restaurant
+                            </span>
+
+                            <span class="badge bg-black border border-secondary p-2">
+                                TV Smart
+                            </span>
+
+                            <span class="badge bg-black border border-secondary p-2">
+                                Vue Mer
+                            </span>
+
+                        </div>
+
+                        <button class="btn btn-orange w-100 mt-4 p-3 rounded-4">
+                            Réserver
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ROOM 3 -->
+            <div class="col-xl-4 col-md-6 mx-md-auto">
+
+                <div class="card bg-dark border-0 rounded-5 overflow-hidden h-100 room-card shadow">
+
+                    <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=1974&auto=format&fit=crop"
+                         class="card-img-top room-img">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold text-white">
+                            Chambre VIP
+                        </h4>
+
+                        <p class="text-secondary">
+                            Hôtel Franco
+                        </p>
+
+                        <h3 class="text-warning fw-bold">
+                            150 000 FCFA
+                            <small class="fs-6 text-secondary">
+                                / nuit
+                            </small>
+                        </h3>
+
+                        <div class="d-flex flex-wrap gap-2 mt-4">
+
+                            <span class="badge bg-black border border-secondary p-2">
+                                Jacuzzi
+                            </span>
+
+                            <span class="badge bg-black border border-secondary p-2">
+                                Bar VIP
+                            </span>
+
+                            <span class="badge bg-black border border-secondary p-2">
+                                Room Service
+                            </span>
+
+                        </div>
+
+                        <button class="btn btn-orange w-100 mt-4 p-3 rounded-4">
+                            Réserver
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         BOOKING SUMMARY
+    ========================== -->
+
+    <section class="container pb-5">
+
+        <div class="bg-dark rounded-5 p-4 p-lg-5 shadow border border-secondary-subtle">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+                <h2 class="fw-bold mb-0">
+                    Résumé de Réservation
+                </h2>
+
+                <span class="badge bg-success fs-6 p-2">
+                    Disponible
+                </span>
+
+            </div>
+
+            <!-- ITEMS -->
+            <div class="d-flex justify-content-between border-bottom border-secondary py-3">
+
+                <span class="text-secondary">
+                    Chambre Deluxe
+                </span>
+
+                <span class="fw-bold">
+                    85 000 FCFA
+                </span>
+
+            </div>
+
+            <div class="d-flex justify-content-between border-bottom border-secondary py-3">
+
+                <span class="text-secondary">
+                    Taxes & Services
+                </span>
+
+                <span class="fw-bold">
+                    10 000 FCFA
+                </span>
+
+            </div>
+
+            <div class="d-flex justify-content-between border-bottom border-secondary py-3">
+
+                <span class="text-secondary">
+                    Durée
+                </span>
+
+                <span class="fw-bold">
+                    2 nuits
+                </span>
+
+            </div>
+
+            <!-- TOTAL -->
+            <div class="d-flex justify-content-between align-items-center mt-4">
+
+                <h3 class="fw-bold text-warning">
+                    Total
+                </h3>
+
+                <h3 class="fw-bold text-warning">
+                    180 000 FCFA
+                </h3>
+
+            </div>
+
+            <!-- BUTTON -->
+            <button class="btn btn-orange w-100 mt-4 p-3 rounded-4">
+
+                Confirmer la Réservation
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="bootstrap-5.3.8/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

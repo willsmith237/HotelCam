@@ -1,0 +1,260 @@
+ *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            background:#111;
+            overflow-x:hidden;
+        }
+
+        :root{
+            --primary:#ff9800;
+            --dark:#000;
+            --dark2:#111111;
+            --sidebar:#0b0b0b;
+            --card:#151515;
+            --white:#ffffff;
+            --gray:#999;
+        }
+
+        /* =========================
+           TOP NAVBAR
+        ========================== */
+
+        .topbar{
+            height:80px;
+            background:#000;
+            border-bottom:1px solid rgba(255,255,255,0.05);
+            padding:0 30px;
+            position:fixed;
+            top:0;
+            left:0;
+            right:0;
+            z-index:1000;
+        }
+
+        .logo-box{
+            width:50px;
+            height:50px;
+            background:var(--primary);
+            border-radius:12px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:#000;
+            font-weight:bold;
+            font-size:22px;
+        }
+
+        .logo-text{
+            font-size:32px;
+            font-weight:300;
+            color:white;
+        }
+
+        .logo-text span{
+            color:var(--primary);
+            font-style:italic;
+            font-weight:600;
+        }
+
+        .menu-btn{
+            color:white;
+            font-size:30px;
+            cursor:pointer;
+        }
+
+        .top-icons{
+            display:flex;
+            align-items:center;
+            gap:20px;
+        }
+
+        .top-icons i{
+            color:white;
+            font-size:24px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .top-icons i:hover{
+            color:var(--primary);
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================== */
+
+        .sidebar{
+            width:280px;
+            background:#070707;
+            position:fixed;
+            top:80px;
+            bottom:0;
+            left:0;
+            overflow-y:auto;
+            border-right:1px solid rgba(255,255,255,0.05);
+        }
+
+        .profile-section{
+            padding:30px 20px;
+            text-align:center;
+            border-bottom:1px solid rgba(255,255,255,0.05);
+        }
+
+        .profile-img{
+            width:100px;
+            height:100px;
+            border-radius:50%;
+            object-fit:cover;
+            border:4px solid var(--primary);
+        }
+
+        .sidebar-menu{
+            padding:20px 0;
+        }
+
+        .menu-item{
+            padding:16px 25px;
+            color:white;
+            text-decoration:none;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            transition:0.3s;
+            border-left:4px solid transparent;
+        }
+
+        .menu-item:hover{
+            background:#111;
+            border-left:4px solid var(--primary);
+            color:var(--primary);
+        }
+
+        .menu-left{
+            display:flex;
+            align-items:center;
+            gap:15px;
+            font-size:18px;
+        }
+
+        .menu-left i{
+            font-size:20px;
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================== */
+
+        .main-content{
+            margin-left:280px;
+            margin-top:80px;
+            padding:30px;
+            background:#111;
+            min-height:100vh;
+        }
+
+        .dashboard-title{
+            color:white;
+            margin-bottom:30px;
+            font-size:32px;
+            font-weight:600;
+        }
+
+        /* =========================
+           CARDS
+        ========================== */
+
+        .dashboard-card{
+            background:#161616;
+            border-radius:25px;
+            overflow:hidden;
+            transition:0.4s;
+            border:1px solid rgba(255,255,255,0.04);
+        }
+
+        .dashboard-card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 15px 30px rgba(255,152,0,0.2);
+        }
+
+        .card-top{
+            background:#0f0f0f;
+            height:160px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .card-top i{
+            font-size:70px;
+            color:var(--primary);
+        }
+
+        .card-bottom{
+            padding:25px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .card-title{
+            color:white;
+            font-size:26px;
+            font-weight:500;
+        }
+
+        .card-badge{
+            background:var(--primary);
+            color:black;
+            padding:8px 15px;
+            border-radius:50px;
+            font-weight:600;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media(max-width:992px){
+
+            .sidebar{
+                width:100px;
+            }
+
+            .main-content{
+                margin-left:100px;
+            }
+
+            .menu-text{
+                display:none;
+            }
+
+            .logo-text{
+                display:none;
+            }
+
+        }
+
+        @media(max-width:768px){
+
+            .sidebar{
+                display:none;
+            }
+
+            .main-content{
+                margin-left:0;
+            }
+
+            .topbar{
+                padding:0 15px;
+            }
+
+            .card-title{
+                font-size:20px;
+            }
+
+        }

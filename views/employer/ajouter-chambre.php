@@ -1,0 +1,116 @@
+<?php
+// views/admin_hotel/ajouter-chambre.php
+require_once '../../config/check_session.php';
+// Permettre à la fois admin et employé
+if ($_SESSION['user']['type'] !== 'admin' && $_SESSION['user']['type'] !== 'employe') {
+    header('Location: ../inscription/connexion.php?error=1&msg=Accès non autorisé');
+    exit;
+}
+
+$user = getCurrentUser();
+?>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter une chambre - HotelCam</title>
+    <link href="../../tools/bootstrap-5.3.8/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../tools/bootstrap-icons-1.13.1/bootstrap-icons-1.13.1/bootstrap-icons.css">
+    <style>
+        body { background: #0d0d0d; }
+        .card-custom { background: #1a1a1a; border: 1px solid #2d2d2d; }
+        .form-control, .form-select { background: #2d2d2d; border: 1px solid #3d3d3d; color: white; }
+        .form-control:focus, .form-select:focus { border-color: #ff9800; box-shadow: 0 0 0 0.2rem rgba(255,152,0,0.25); }
+        .btn-warning-custom { background: #ff9800; color: black; font-weight: 600; }
+        .btn-warning-custom:hover { background: #e68900; }
+    </style>
+</head>
+<body class="bg-dark">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <!-- Affichage des erreurs -->
+                <?php if (isset($_GET['error'])): ?>
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <?php echo htmlspecialchars($_GET['msg'] ?? 'Erreur lors de l\'ajout'); ?>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                <?php endif; ?>
+
+                <div class="card card-custom">
+                    <div class="card-header bg-warning text-dark">
+                        <h4 class="mb-0">
+                            <i class="bi bi-door-open-fill me-2"></i>
+                            Ajouter une chambre
+                        </h4>
+                        <small>Hôtel: <strong><?php echo htmlspecialchars($user['nom_hotel'] ?? 'Non défini'); ?></strong></small>
+                    </div>
+                    <div class="card-body">
+                        <form action="../../controlleurs/reservationcontrollers/EspaceControllers.php?action=createchambre" 
+                              method="POST" 
+                              enctype="multipart/form-data">
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-white">
+                                        <i class="bi bi-hash"></i> Numéro de chambre <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" name="numero" class="form-control" placeholder="Ex: 101, 202, 305" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-white">
+                                        <i class="bi bi-cash-stack"></i> Prix par nuit (FCFA) <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="number" name="prix" class="form-control" placeholder="Ex: 25000" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-white">
+                                        <i class="bi bi-building"></i> Type de chambre <span class="text-danger">*</span>
+                                    </label>
+                                    <select name="type_chambre" class="form-select" required>
+                                        <option value="">Sélectionner un type</option>
+                                        <option value="simple">Simple (1 lit simple)</option>
+                                        <option value="double">Double (1 lit double)</option>
+                                        <option value="twin">Twin (2 lits simples)</option>
+                                        <option value="suite">Suite (Salon + chambre)</option>
+                                        <option value="familiale">Familiale (4+ personnes)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-white">
+                                        <i class="bi bi-image"></i> Image de la chambre
+                                    </label>
+                                    <input type="file" name="images" class="form-control" accept="image/png,image/jpeg,image/jpg,image/webp">
+                                    <small class="text-secondary">Formats acceptés: PNG, JPEG, JPG, WEBP</small>
+                                </div>
+                            </div>
+                            
+                            <div class="alert alert-info mt-3">
+                                <i class="bi bi-info-circle-fill me-2"></i>
+                                Un espace sera automatiquement créé avec le statut <strong>"disponible"</strong>
+                            </div>
+                            
+                            <div class="d-flex justify-content-end gap-3 mt-4">
+                                <a href="liste-espaces.php" class="btn btn-secondary">
+                                    <i class="bi bi-x-circle me-2"></i> Annuler
+                                </a>
+                                <button type="submit" name="action" value="createchambre" class="btn btn-warning-custom">
+                                    <i class="bi bi-save me-2"></i> Ajouter la chambre
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../../tools/bootstrap-5.3.8/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

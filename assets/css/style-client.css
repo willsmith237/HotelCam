@@ -1,0 +1,443 @@
+/* =========================================
+   RESET & BODY
+========================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(to bottom right,#f8f9fb,#eef5ff);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    color:#111;
+}
+
+/* =========================================
+   VARIABLES
+========================================= */
+
+:root{
+
+    --primary:#ff9900;
+
+    --primary-dark:#ff7700;
+
+    --dark:#111111;
+
+    --dark2:#1b1b1b;
+
+    --white:#ffffff;
+
+    --light-blue:#eef6ff;
+}
+
+/* =========================================
+   BACKGROUND GENERAL
+========================================= */
+
+.bg-noir{
+    background:linear-gradient(to bottom right,#f8f9fb,#eef5ff);
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.bg-dark1{
+
+    background:
+        linear-gradient(
+            135deg,
+            #2d3043,
+            #35424d
+        );
+
+    padding-top:14px !important;
+    padding-bottom:14px !important;
+
+    border-bottom:
+        1px solid rgba(255,255,255,0.05);
+
+    box-shadow:
+        0 6px 20px rgba(0,0,0,0.30);
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+}
+
+/* logo navbar */
+
+.bg-dark1 .bg-warning{
+
+    background:var(--primary) !important;
+
+    color:black !important;
+
+    font-weight:bold;
+
+    box-shadow:none;
+
+    transition:0.3s;
+}
+
+/* hover logo */
+
+.bg-dark1 .bg-warning:hover{
+
+    transform:scale(1.03);
+}
+
+/* texte navbar */
+
+.bg-dark1 span{
+    color:white !important;
+}
+
+/* icones navbar */
+
+.bg-dark1 i{
+
+    color:white !important;
+
+    cursor:pointer;
+
+    transition:0.35s;
+}
+
+/* hover icones */
+
+.bg-dark1 i:hover{
+
+    color:var(--primary) !important;
+
+    transform:
+        translateY(-2px)
+        scale(1.10);
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.bg-dark{
+
+    min-height: 100vh;
+    background:
+        linear-gradient(
+            to bottom,
+            #1c3235,
+            #16133c,
+            #082311
+        ) !important;
+
+    box-shadow:
+        5px 0 25px rgba(0,0,0,0.35);
+
+    border-right:
+        1px solid rgba(255,255,255,0.04);
+}
+
+
+
+
+
+/* =========================================
+   MENU SIDEBAR
+========================================= */
+
+.menu-item{
+
+    border-radius:12px;
+
+    margin-left:8px;
+
+    margin-right:8px;
+
+    padding-top:8px;
+
+    padding-bottom:8px;
+
+    transition:0.35s;
+
+    cursor:pointer;
+}
+
+/* hover menu */
+
+.menu-item:hover{
+
+    background:
+        rgba(255,153,0,0.08);
+
+    border-left:
+        4px solid var(--primary);
+
+    transform:
+        translateX(5px);
+}
+
+/* hover texte */
+
+.menu-item:hover a,
+.menu-item:hover i,
+.menu-item:hover div{
+
+    color:var(--primary) !important;
+}
+
+/* liens */
+
+.menu-item a{
+    transition:0.3s;
+}
+
+.welcome-card{
+    color: white;
+    border-radius: 15px;
+    padding: 30px;
+    background: linear-gradient(to right,#813d01,#5e3002);
+}
+/* icones */
+
+.menu-item i{
+    transition:0.3s;
+}
+
+/* =========================================
+   TITRE SECTION
+========================================= */
+
+#text-1{
+
+    color:var(--primary) !important;
+
+    font-weight:600;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+}
+
+/* =========================================
+   CARDS HOTEL
+========================================= */
+
+.dashboard-card{
+
+    background:white;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    border:none;
+
+    transition:0.45s ease;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.06);
+}
+
+/* hover card */
+
+.dashboard-card:hover{
+
+    transform:
+        translateY(-10px);
+
+    box-shadow:
+        0 18px 35px rgba(255,153,0,0.18);
+}
+
+.dashboard-card-elegant{
+    background: linear-gradient(180deg, #ffffff 0%, #f9f4ed 100%);
+    border: 1px solid rgba(255, 153, 0, 0.18);
+}
+
+.dashboard-card-elegant:hover{
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.14);
+}
+
+.card-img-wrapper{
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+}
+
+.card-badge{
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: rgba(255, 153, 0, 0.95);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+.card-label{
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.85rem;
+    line-height: 1.3;
+}
+
+.card-price{
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.card-desc{
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.card-meta span{
+    color: #666;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.dashboard-card-elegant .card-img-top{
+    height: 220px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.dashboard-card-elegant:hover .card-badge{
+    transform: translateY(-2px);
+}
+
+/* image */
+
+.card-img-top{
+
+    height:220px;
+
+    object-fit:cover;
+
+    transition:0.5s;
+}
+
+/* animation image */
+
+.dashboard-card:hover .card-img-top{
+
+    transform:scale(1.05);
+}
+
+/* body card */
+
+.card-body{
+
+    padding:18px !important;
+
+    background:white;
+}
+
+/* titre hotel */
+
+.card-title{
+
+    color:var(--primary) !important;
+
+    font-size:22px;
+
+    font-weight:600;
+}
+
+/* textes */
+
+.card-text{
+
+    color:#333;
+
+    margin-bottom:5px;
+}
+
+/* petit texte */
+
+.text-muted{
+
+    color:#666 !important;
+
+    font-weight:500;
+}
+
+/* =========================================
+   HR
+========================================= */
+
+hr{
+
+    border:1px solid rgba(255,153,0,0.35);
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#f1f1f1;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:
+        linear-gradient(
+            var(--primary),
+            var(--primary-dark)
+        );
+
+    border-radius:20px;
+}
+
+/* =========================================
+   ANIMATION APPARITION
+========================================= */
+
+.dashboard-card{
+
+    animation:cardAppear 0.7s ease;
+}
+
+@keyframes cardAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(30px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0);
+    }
+}

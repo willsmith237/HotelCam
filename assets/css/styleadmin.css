@@ -1,0 +1,82 @@
+.bg-noir{
+    background-color: rgb(48, 38, 32);
+}
+.bg-dark1{
+    background-color: #463424;
+    
+}
+
+:root{
+    --primary:#ff9800;
+    --dark:#000;
+    --dark2:#111111;
+        }
+        
+.bg-side-bar-text div:last-child i:hover{
+ color: rgb(255, 140, 0);
+}
+
+.bg-side-bar-text div:last-child a:hover{
+ color: rgb(255, 128, 0)!important;
+}
+
+.chevron{
+    color: rgb(249, 250, 252); ;
+}
+
+.menu-item:hover{
+       /* background:#111;*/
+        border-left:4px solid var(--primary);
+        color:var(--primary);
+}
+
+/* card */
+
+.dashboard-card{
+            background:#161616;
+            border-radius:25px;
+            overflow:hidden;
+            transition:0.4s;
+            border:1px solid rgba(255,255,255,0.04);
+        }
+
+        .dashboard-card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 15px 30px rgba(255,152,0,0.2);
+        }
+
+        .card-top{
+            background:#0f0f0f;
+            height:160px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .card-top i{
+            font-size:70px;
+            color:var(--primary);
+        }
+
+        .card-bottom{
+            padding:25px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .card-title{
+            color:white;
+            font-size:26px;
+            font-weight:500;
+        }
+
+        .card-badge{
+            background:var(--primary);
+            color:black;
+            padding:8px 15px;
+            border-radius:50px;
+            font-weight:600;
+        }
+
+  

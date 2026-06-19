@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HotelCam - Réservation</title>
+
+    <!-- Bootstrap LOCAL -->
+    <link rel="stylesheet" href="bootstrap-5.3.8/css/bootstrap.min.css">
+
+    <!-- Bootstrap Icons LOCAL -->
+    <link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        :root{
+            --primary:#ff9800;
+            --dark:#000;
+            --dark2:#111;
+            --card:#181818;
+            --text:#fff;
+            --gray:#aaa;
+            --success:#22c55e;
+        }
+
+        body{
+            background:#0d0d0d;
+            color:white;
+            overflow-x:hidden;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        .topbar{
+            height:80px;
+            background:#000;
+            position:fixed;
+            top:0;
+            left:0;
+            right:0;
+            z-index:1000;
+            border-bottom:1px solid rgba(255,255,255,0.05);
+            padding:0 30px;
+        }
+
+        .logo-box{
+            width:50px;
+            height:50px;
+            background:var(--primary);
+            border-radius:12px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:black;
+            font-weight:bold;
+            font-size:22px;
+        }
+
+        .logo-text{
+            font-size:32px;
+            font-weight:300;
+        }
+
+        .logo-text span{
+            color:var(--primary);
+            font-style:italic;
+            font-weight:600;
+        }
+
+        .top-icons{
+            display:flex;
+            align-items:center;
+            gap:20px;
+        }
+
+        .top-icons i{
+            font-size:24px;
+            color:white;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .top-icons i:hover{
+            color:var(--primary);
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================== */
+
+        .main-content{
+            margin-top:80px;
+            padding:40px;
+        }
+
+        /* =========================
+           HERO SECTION
+        ========================== */
+
+        .hero-banner{
+            background:
+            linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+            url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop')
+            center/cover no-repeat;
+
+            border-radius:35px;
+            padding:90px 60px;
+            margin-bottom:50px;
+        }
+
+        .hero-banner h1{
+            font-size:60px;
+            font-weight:300;
+        }
+
+        .hero-banner h1 span{
+            color:var(--primary);
+            font-style:italic;
+            font-weight:600;
+        }
+
+        .hero-banner p{
+            color:#ddd;
+            font-size:20px;
+            margin-top:20px;
+            max-width:700px;
+        }
+
+        /* =========================
+           RESERVATION FORM
+        ========================== */
+
+        .reservation-container{
+            background:#181818;
+            border-radius:35px;
+            padding:40px;
+            margin-top:-90px;
+            position:relative;
+            z-index:10;
+            border:1px solid rgba(255,255,255,0.05);
+        }
+
+        .reservation-title{
+            font-size:32px;
+            font-weight:600;
+            margin-bottom:35px;
+        }
+
+        .form-label{
+            color:#ddd;
+            margin-bottom:10px;
+            font-weight:500;
+        }
+
+        .custom-input{
+            width:100%;
+            background:#101010;
+            border:none;
+            border-radius:18px;
+            padding:18px;
+            color:white;
+            outline:none;
+        }
+
+        .custom-input:focus{
+            border:2px solid var(--primary);
+        }
+
+        .reserve-btn{
+            width:100%;
+            background:var(--primary);
+            border:none;
+            color:black;
+            padding:18px;
+            border-radius:18px;
+            font-size:18px;
+            font-weight:700;
+            transition:0.3s;
+            margin-top:15px;
+        }
+
+        .reserve-btn:hover{
+            background:white;
+        }
+
+        /* =========================
+           ROOM CARDS
+        ========================== */
+
+        .section-title{
+            font-size:34px;
+            margin:60px 0 30px;
+            font-weight:600;
+        }
+
+        .room-card{
+            background:#181818;
+            border-radius:30px;
+            overflow:hidden;
+            transition:0.4s;
+            height:100%;
+        }
+
+        .room-card:hover{
+            transform:translateY(-10px);
+            box-shadow:0 15px 30px rgba(255,152,0,0.2);
+        }
+
+        .room-img{
+            width:100%;
+            height:250px;
+            object-fit:cover;
+        }
+
+        .room-content{
+            padding:25px;
+        }
+
+        .room-name{
+            font-size:28px;
+            font-weight:600;
+        }
+
+        .room-location{
+            color:#aaa;
+            margin:12px 0;
+        }
+
+        .room-price{
+            color:var(--primary);
+            font-size:28px;
+            font-weight:700;
+        }
+
+        .room-features{
+            margin-top:20px;
+            display:flex;
+            flex-wrap:wrap;
+            gap:10px;
+        }
+
+        .feature{
+            background:#101010;
+            padding:10px 15px;
+            border-radius:50px;
+            font-size:14px;
+        }
+
+        .book-btn{
+            width:100%;
+            margin-top:25px;
+            background:var(--primary);
+            border:none;
+            color:black;
+            padding:15px;
+            border-radius:15px;
+            font-weight:700;
+            transition:0.3s;
+        }
+
+        .book-btn:hover{
+            background:white;
+        }
+
+        /* =========================
+           BOOKING SUMMARY
+        ========================== */
+
+        .summary-card{
+            background:#181818;
+            border-radius:30px;
+            padding:35px;
+            margin-top:50px;
+        }
+
+        .summary-title{
+            font-size:30px;
+            margin-bottom:25px;
+            font-weight:600;
+        }
+
+        .summary-item{
+            display:flex;
+            justify-content:space-between;
+            margin-bottom:20px;
+            padding-bottom:15px;
+            border-bottom:1px solid rgba(255,255,255,0.05);
+        }
+
+        .summary-total{
+            display:flex;
+            justify-content:space-between;
+            margin-top:25px;
+            font-size:24px;
+            font-weight:700;
+            color:var(--primary);
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media(max-width:768px){
+
+            .main-content{
+                padding:20px;
+            }
+
+            .hero-banner{
+                padding:60px 30px;
+            }
+
+            .hero-banner h1{
+                font-size:40px;
+            }
+
+            .reservation-container{
+                padding:25px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <div class="topbar d-flex justify-content-between align-items-center">
+
+        <div class="d-flex align-items-center gap-3">
+
+            <div class="logo-box">
+                HC
+            </div>
+
+            <div class="logo-text text-white">
+                Hôtel<span>Cam</span>
+            </div>
+
+        </div>
+
+        <div class="top-icons">
+
+            <i class="bi bi-search"></i>
+            <i class="bi bi-heart-fill"></i>
+            <i class="bi bi-person-circle"></i>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <div class="main-content">
+
+        <!-- HERO -->
+
+        <div class="hero-banner">
+
+            <h1>
+                Réservez votre <br>
+                <span>séjour de luxe</span>
+            </h1>
+
+            <p>
+                Découvrez les meilleurs hôtels et motels premium
+                partout au Cameroun avec une réservation rapide
+                et sécurisée.
+            </p>
+
+        </div>
+
+        <!-- RESERVATION FORM -->
+
+        <div class="reservation-container">
+
+            <h2 class="reservation-title">
+                Formulaire de Réservation
+            </h2>
+
+            <div class="row g-4">
+
+                <div class="col-lg-4">
+
+                    <label class="form-label">
+                        Destination
+                    </label>
+
+                    <input type="text"
+                    class="custom-input"
+                    placeholder="Ville ou Hôtel">
+
+                </div>
+
+                <div class="col-lg-3">
+
+                    <label class="form-label">
+                        Arrivée
+                    </label>
+
+                    <input type="date"
+                    class="custom-input">
+
+                </div>
+
+                <div class="col-lg-3">
+
+                    <label class="form-label">
+                        Départ
+                    </label>
+
+                    <input type="date"
+                    class="custom-input">
+
+                </div>
+
+                <div class="col-lg-2">
+
+                    <label class="form-label">
+                        Voyageurs
+                    </label>
+
+                    <select class="custom-input">
+
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4+</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-lg-12">
+
+                    <button class="reserve-btn">
+                        Rechercher une Chambre
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ROOMS -->
+
+        <h2 class="section-title">
+            Chambres Disponibles
+        </h2>
+
+        <div class="row g-4">
+
+            <!-- ROOM 1 -->
+
+            <div class="col-lg-4">
+
+                <div class="room-card">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1974&auto=format&fit=crop"
+                    class="room-img">
+
+                    <div class="room-content">
+
+                        <div class="room-name">
+                            Suite Premium
+                        </div>
+
+                        <div class="room-location">
+                            Hilton Yaoundé
+                        </div>
+
+                        <div class="room-price">
+                            120 000 FCFA / nuit
+                        </div>
+
+                        <div class="room-features">
+
+                            <div class="feature">
+                                WiFi
+                            </div>
+
+                            <div class="feature">
+                                Piscine
+                            </div>
+
+                            <div class="feature">
+                                Climatisation
+                            </div>
+
+                        </div>
+
+                        <button class="book-btn">
+                            Réserver
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ROOM 2 -->
+
+            <div class="col-lg-4">
+
+                <div class="room-card">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=2070&auto=format&fit=crop"
+                    class="room-img">
+
+                    <div class="room-content">
+
+                        <div class="room-name">
+                            Chambre Deluxe
+                        </div>
+
+                        <div class="room-location">
+                            Akwa Palace Douala
+                        </div>
+
+                        <div class="room-price">
+                            85 000 FCFA / nuit
+                        </div>
+
+                        <div class="room-features">
+
+                            <div class="feature">
+                                Restaurant
+                            </div>
+
+                            <div class="feature">
+                                TV Smart
+                            </div>
+
+                            <div class="feature">
+                                Vue Mer
+                            </div>
+
+                        </div>
+
+                        <button class="book-btn">
+                            Réserver
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ROOM 3 -->
+
+            <div class="col-lg-4">
+
+                <div class="room-card">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=1974&auto=format&fit=crop"
+                    class="room-img">
+
+                    <div class="room-content">
+
+                        <div class="room-name">
+                            Chambre VIP
+                        </div>
+
+                        <div class="room-location">
+                            Hôtel Franco
+                        </div>
+
+                        <div class="room-price">
+                            150 000 FCFA / nuit
+                        </div>
+
+                        <div class="room-features">
+
+                            <div class="feature">
+                                Jacuzzi
+                            </div>
+
+                            <div class="feature">
+                                Bar VIP
+                            </div>
+
+                            <div class="feature">
+                                Room Service
+                            </div>
+
+                        </div>
+
+                        <button class="book-btn">
+                            Réserver
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BOOKING SUMMARY -->
+
+        <div class="summary-card">
+
+            <h2 class="summary-title">
+                Résumé de Réservation
+            </h2>
+
+            <div class="summary-item">
+
+                <span>Chambre Deluxe</span>
+                <span>85 000 FCFA</span>
+
+            </div>
+
+            <div class="summary-item">
+
+                <span>Taxes & Services</span>
+                <span>10 000 FCFA</span>
+
+            </div>
+
+            <div class="summary-item">
+
+                <span>Durée</span>
+                <span>2 nuits</span>
+
+            </div>
+
+            <div class="summary-total">
+
+                <span>Total</span>
+                <span>180 000 FCFA</span>
+
+            </div>
+
+            <button class="reserve-btn mt-4">
+                Confirmer la Réservation
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="bootstrap-5.3.8/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,234 @@
+/* =====================================
+   NAVBAR ULTRA MODERNE
+===================================== */
+
+.bg-dark1{
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(15,15,15,0.96),
+            rgba(28,28,28,0.92)
+        );
+
+    backdrop-filter: blur(16px);
+
+    border-bottom:
+        1px solid rgba(255,255,255,0.06);
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.35);
+
+    padding-top:14px !important;
+    padding-bottom:14px !important;
+
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+/* logo HC */
+.bg-dark1 .bg-warning{
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffb300,
+            #ff6a00
+        ) !important;
+
+    box-shadow:
+        0 0 15px rgba(255,136,0,0.45);
+
+    transition:0.4s;
+}
+
+/* animation logo */
+.bg-dark1 .bg-warning:hover{
+
+    transform:
+        scale(1.08)
+        rotate(5deg);
+
+    box-shadow:
+        0 0 25px rgba(255,136,0,0.7);
+}
+
+/* icones navbar */
+.bg-dark1 i{
+
+    color:white !important;
+
+    transition:0.35s;
+
+    cursor:pointer;
+}
+
+/* hover icones */
+.bg-dark1 i:hover{
+
+    color:#ff9900 !important;
+
+    transform:
+        translateY(-3px)
+        scale(1.15);
+
+    text-shadow:
+        0 0 12px rgba(255,153,0,0.7);
+}
+
+/* texte navbar */
+.bg-dark1 span{
+    color:white !important;
+}
+
+/* =====================================
+   SIDEBAR PREMIUM
+===================================== */
+
+.bg-dark{
+
+    background:
+        linear-gradient(
+            to bottom,
+            #111111,
+            #191919,
+            #0f0f0f
+        ) !important;
+
+    position:relative;
+
+    overflow:hidden;
+
+    box-shadow:
+        6px 0 30px rgba(0,0,0,0.45);
+
+    border-right:
+        1px solid rgba(255,255,255,0.05);
+}
+
+/* effet lumineux derrière sidebar */
+.bg-dark::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-150px;
+    left:-100px;
+
+    width:300px;
+    height:300px;
+
+    background:
+        radial-gradient(
+            rgba(255,136,0,0.18),
+            transparent 70%
+        );
+
+    z-index:0;
+}
+
+/* deuxième lumière */
+.bg-dark::after{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:-120px;
+    right:-120px;
+
+    width:250px;
+    height:250px;
+
+    background:
+        radial-gradient(
+            rgba(77,166,255,0.12),
+            transparent 70%
+        );
+
+    z-index:0;
+}
+
+/* contenu au dessus des lumières */
+.bg-dark .row,
+.bg-dark div{
+    position:relative;
+    z-index:2;
+}
+
+/* =====================================
+   MENU SIDEBAR
+===================================== */
+
+.menu-item{
+
+    border-radius:12px;
+
+    margin-left:8px;
+    margin-right:8px;
+
+    padding-top:6px;
+    padding-bottom:6px;
+
+    transition:0.4s;
+}
+
+/* hover menu */
+.menu-item:hover{
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255,136,0,0.12),
+            rgba(255,136,0,0.03)
+        );
+
+    border-left:4px solid #ff9900;
+
+    transform:
+        translateX(6px);
+
+    box-shadow:
+        0 6px 18px rgba(255,136,0,0.15);
+}
+
+/* texte hover */
+.menu-item:hover a,
+.menu-item:hover i{
+
+    color:#ff9900 !important;
+}
+
+/* =====================================
+   SOUS MENUS
+===================================== */
+
+.sous-menu{
+
+    background:
+        rgba(255,255,255,0.02);
+
+    border-radius:12px;
+
+    padding:8px;
+
+    margin-top:8px;
+
+    animation:fadeSmooth 0.4s ease;
+}
+
+/* animation */
+@keyframes fadeSmooth{
+
+    from{
+        opacity:0;
+        transform:translateY(-10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}

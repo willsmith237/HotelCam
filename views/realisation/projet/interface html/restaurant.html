@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HotelCam Restaurant Manager</title>
+
+    <!-- Bootstrap LOCAL -->
+    <link rel="stylesheet" href="bootstrap-5.3.8/css/bootstrap.min.css">
+
+    <!-- Bootstrap Icons LOCAL -->
+    <link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        :root{
+            --primary:#ff9800;
+            --dark:#000;
+            --dark2:#111;
+            --card:#1a1a1a;
+            --text:#fff;
+            --gray:#aaa;
+            --success:#22c55e;
+            --danger:#ef4444;
+        }
+
+        body{
+            background:#0d0d0d;
+            color:white;
+            overflow-x:hidden;
+        }
+
+        /* =========================
+           TOPBAR
+        ========================== */
+
+        .topbar{
+            position:fixed;
+            top:0;
+            left:0;
+            right:0;
+            height:80px;
+            background:#000;
+            border-bottom:1px solid rgba(255,255,255,0.05);
+            z-index:1000;
+            padding:0 30px;
+        }
+
+        .logo-box{
+            width:50px;
+            height:50px;
+            background:var(--primary);
+            border-radius:12px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-weight:bold;
+            color:black;
+            font-size:22px;
+        }
+
+        .logo-text{
+            font-size:32px;
+            font-weight:300;
+            color:white;
+        }
+
+        .logo-text span{
+            color:var(--primary);
+            font-style:italic;
+            font-weight:600;
+        }
+
+        .top-icons{
+            display:flex;
+            align-items:center;
+            gap:20px;
+        }
+
+        .top-icons i{
+            font-size:24px;
+            color:white;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .top-icons i:hover{
+            color:var(--primary);
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================== */
+
+        .sidebar{
+            position:fixed;
+            top:80px;
+            left:0;
+            width:280px;
+            bottom:0;
+            background:#050505;
+            border-right:1px solid rgba(255,255,255,0.05);
+            overflow-y:auto;
+        }
+
+        .restaurant-profile{
+            text-align:center;
+            padding:30px 20px;
+            border-bottom:1px solid rgba(255,255,255,0.05);
+        }
+
+        .restaurant-img{
+            width:110px;
+            height:110px;
+            border-radius:50%;
+            border:4px solid var(--primary);
+            object-fit:cover;
+        }
+
+        .restaurant-name{
+            margin-top:15px;
+            font-size:24px;
+            font-weight:600;
+        }
+
+        .restaurant-status{
+            color:var(--primary);
+            font-size:14px;
+        }
+
+        .menu{
+            padding:20px 0;
+        }
+
+        .menu-item{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:18px 25px;
+            text-decoration:none;
+            color:white;
+            transition:0.3s;
+            border-left:4px solid transparent;
+        }
+
+        .menu-item:hover{
+            background:#111;
+            border-left:4px solid var(--primary);
+            color:var(--primary);
+        }
+
+        .menu-left{
+            display:flex;
+            align-items:center;
+            gap:15px;
+            font-size:18px;
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================== */
+
+        .main-content{
+            margin-left:280px;
+            margin-top:80px;
+            padding:30px;
+        }
+
+        .page-title{
+            font-size:38px;
+            font-weight:600;
+        }
+
+        .page-subtitle{
+            color:#aaa;
+            margin-top:10px;
+            margin-bottom:40px;
+        }
+
+        /* =========================
+           DASHBOARD CARDS
+        ========================== */
+
+        .dashboard-card{
+            background:#181818;
+            border-radius:25px;
+            overflow:hidden;
+            transition:0.4s;
+            border:1px solid rgba(255,255,255,0.05);
+        }
+
+        .dashboard-card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 15px 30px rgba(255,152,0,0.2);
+        }
+
+        .card-top{
+            height:150px;
+            background:#101010;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .card-top i{
+            font-size:65px;
+            color:var(--primary);
+        }
+
+        .card-bottom{
+            padding:25px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .card-title{
+            font-size:24px;
+            font-weight:500;
+        }
+
+        .card-number{
+            background:var(--primary);
+            color:black;
+            padding:8px 16px;
+            border-radius:50px;
+            font-weight:700;
+        }
+
+        /* =========================
+           MENU ITEMS
+        ========================== */
+
+        .section-title{
+            margin:50px 0 25px;
+            font-size:30px;
+            font-weight:600;
+        }
+
+        .food-card{
+            background:#181818;
+            border-radius:25px;
+            overflow:hidden;
+            transition:0.4s;
+            height:100%;
+        }
+
+        .food-card:hover{
+            transform:translateY(-8px);
+        }
+
+        .food-img{
+            width:100%;
+            height:230px;
+            object-fit:cover;
+        }
+
+        .food-content{
+            padding:25px;
+        }
+
+        .food-name{
+            font-size:24px;
+            font-weight:600;
+        }
+
+        .food-category{
+            color:#aaa;
+            margin:10px 0;
+        }
+
+        .food-price{
+            color:var(--primary);
+            font-size:24px;
+            font-weight:700;
+        }
+
+        .food-actions{
+            margin-top:20px;
+            display:flex;
+            gap:10px;
+        }
+
+        .btn-orange{
+            flex:1;
+            border:none;
+            background:var(--primary);
+            color:black;
+            padding:12px;
+            border-radius:15px;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .btn-orange:hover{
+            background:white;
+        }
+
+        .btn-dark-custom{
+            flex:1;
+            border:none;
+            background:#2a2a2a;
+            color:white;
+            padding:12px;
+            border-radius:15px;
+            font-weight:600;
+        }
+
+        /* =========================
+           TABLE
+        ========================== */
+
+        .custom-table{
+            background:#181818;
+            border-radius:25px;
+            overflow:hidden;
+        }
+
+        .table{
+            color:white;
+            margin:0;
+        }
+
+        .table thead{
+            background:#101010;
+        }
+
+        .table th{
+            color:var(--primary);
+            padding:20px;
+            border:none;
+        }
+
+        .table td{
+            padding:20px;
+            border-color:rgba(255,255,255,0.05);
+            vertical-align:middle;
+        }
+
+        .status-ready{
+            background:rgba(34,197,94,0.15);
+            color:var(--success);
+            padding:8px 15px;
+            border-radius:50px;
+            font-size:14px;
+            font-weight:600;
+        }
+
+        .status-pending{
+            background:rgba(255,152,0,0.15);
+            color:var(--primary);
+            padding:8px 15px;
+            border-radius:50px;
+            font-size:14px;
+            font-weight:600;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media(max-width:992px){
+
+            .sidebar{
+                width:100px;
+            }
+
+            .main-content{
+                margin-left:100px;
+            }
+
+            .menu-text,
+            .restaurant-name,
+            .restaurant-status{
+                display:none;
+            }
+
+        }
+
+        @media(max-width:768px){
+
+            .sidebar{
+                display:none;
+            }
+
+            .main-content{
+                margin-left:0;
+            }
+
+            .page-title{
+                font-size:28px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         TOPBAR
+    ========================== -->
+
+    <div class="topbar d-flex justify-content-between align-items-center">
+
+        <div class="d-flex align-items-center gap-3">
+
+            <div class="logo-box">
+                HC
+            </div>
+
+            <div class="logo-text">
+                Hôtel<span>Cam</span>
+            </div>
+
+        </div>
+
+        <div class="top-icons">
+
+            <i class="bi bi-search"></i>
+            <i class="bi bi-bell-fill"></i>
+            <i class="bi bi-person-circle"></i>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <div class="sidebar">
+
+        <div class="restaurant-profile">
+
+            <img
+            src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1974&auto=format&fit=crop"
+            class="restaurant-img">
+
+            <div class="restaurant-name">
+                Restaurant HôtelCam
+            </div>
+
+            <div class="restaurant-status">
+                Gestion Restaurant Premium
+            </div>
+
+        </div>
+
+        <div class="menu">
+
+            <a href="#" class="menu-item">
+
+                <div class="menu-left">
+                    <i class="bi bi-grid-fill"></i>
+                    <span class="menu-text">Dashboard</span>
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+            <a href="#" class="menu-item">
+
+                <div class="menu-left">
+                    <i class="bi bi-cup-hot-fill"></i>
+                    <span class="menu-text">Menu Restaurant</span>
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+            <a href="#" class="menu-item">
+
+                <div class="menu-left">
+                    <i class="bi bi-cart-fill"></i>
+                    <span class="menu-text">Commandes</span>
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+            <a href="#" class="menu-item">
+
+                <div class="menu-left">
+                    <i class="bi bi-people-fill"></i>
+                    <span class="menu-text">Clients</span>
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+            <a href="#" class="menu-item">
+
+                <div class="menu-left">
+                    <i class="bi bi-cash-stack"></i>
+                    <span class="menu-text">Paiements</span>
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+            <a href="#" class="menu-item">
+
+                <div class="menu-left">
+                    <i class="bi bi-box-seam-fill"></i>
+                    <span class="menu-text">Stock Cuisine</span>
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+            <a href="#" class="menu-item">
+
+                <div class="menu-left">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <span class="menu-text">Statistiques</span>
+                </div>
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <div class="main-content">
+
+        <h1 class="page-title">
+            Gestion du Restaurant
+        </h1>
+
+        <p class="page-subtitle">
+            Gérez les plats, commandes, paiements et le stock du restaurant.
+        </p>
+
+        <!-- DASHBOARD -->
+
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="dashboard-card">
+
+                    <div class="card-top">
+                        <i class="bi bi-cart-fill"></i>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <div class="card-title">
+                            Commandes
+                        </div>
+
+                        <div class="card-number">
+                            128
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="dashboard-card">
+
+                    <div class="card-top">
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <div class="card-title">
+                            Revenus
+                        </div>
+
+                        <div class="card-number">
+                            3.2M
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="dashboard-card">
+
+                    <div class="card-top">
+                        <i class="bi bi-cup-hot-fill"></i>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <div class="card-title">
+                            Menus
+                        </div>
+
+                        <div class="card-number">
+                            45
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="dashboard-card">
+
+                    <div class="card-top">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <div class="card-bottom">
+
+                        <div class="card-title">
+                            Clients
+                        </div>
+
+                        <div class="card-number">
+                            520
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MENU ITEMS -->
+
+        <h2 class="section-title">
+            Menus populaires
+        </h2>
+
+        <div class="row g-4">
+
+            <!-- FOOD 1 -->
+
+            <div class="col-lg-4">
+
+                <div class="food-card">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1974&auto=format&fit=crop"
+                    class="food-img">
+
+                    <div class="food-content">
+
+                        <div class="food-name">
+                            Poulet DG
+                        </div>
+
+                        <div class="food-category">
+                            Cuisine Camerounaise
+                        </div>
+
+                        <div class="food-price">
+                            8 500 FCFA
+                        </div>
+
+                        <div class="food-actions">
+
+                            <button class="btn-orange">
+                                Modifier
+                            </button>
+
+                            <button class="btn-dark-custom">
+                                Supprimer
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FOOD 2 -->
+
+            <div class="col-lg-4">
+
+                <div class="food-card">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1974&auto=format&fit=crop"
+                    class="food-img">
+
+                    <div class="food-content">
+
+                        <div class="food-name">
+                            Pizza Royale
+                        </div>
+
+                        <div class="food-category">
+                            Fast Food
+                        </div>
+
+                        <div class="food-price">
+                            12 000 FCFA
+                        </div>
+
+                        <div class="food-actions">
+
+                            <button class="btn-orange">
+                                Modifier
+                            </button>
+
+                            <button class="btn-dark-custom">
+                                Supprimer
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FOOD 3 -->
+
+            <div class="col-lg-4">
+
+                <div class="food-card">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1981&auto=format&fit=crop"
+                    class="food-img">
+
+                    <div class="food-content">
+
+                        <div class="food-name">
+                            Burger Deluxe
+                        </div>
+
+                        <div class="food-category">
+                            Snack Premium
+                        </div>
+
+                        <div class="food-price">
+                            9 000 FCFA
+                        </div>
+
+                        <div class="food-actions">
+
+                            <button class="btn-orange">
+                                Modifier
+                            </button>
+
+                            <button class="btn-dark-custom">
+                                Supprimer
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ORDERS TABLE -->
+
+        <h2 class="section-title">
+            Dernières Commandes
+        </h2>
+
+        <div class="custom-table table-responsive">
+
+            <table class="table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Commande</th>
+                        <th>Client</th>
+                        <th>Montant</th>
+                        <th>Status</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>#CMD-001</td>
+                        <td>Jean Dupont</td>
+                        <td>25 000 FCFA</td>
+
+                        <td>
+                            <span class="status-ready">
+                                Prête
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <button class="btn-orange">
+                                Voir
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>#CMD-002</td>
+                        <td>Sarah K.</td>
+                        <td>12 500 FCFA</td>
+
+                        <td>
+                            <span class="status-pending">
+                                En préparation
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <button class="btn-orange">
+                                Voir
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>#CMD-003</td>
+                        <td>Michael N.</td>
+                        <td>18 000 FCFA</td>
+
+                        <td>
+                            <span class="status-ready">
+                                Livrée
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <button class="btn-orange">
+                                Voir
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="bootstrap-5.3.8/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
